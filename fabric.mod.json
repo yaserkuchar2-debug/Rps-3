@@ -1,0 +1,20 @@
+{
+	"schemaVersion": 1,
+	"id": "chatbridge",
+	"version": "${version}",
+	"name": "Chat Bridge",
+	"description": "Forwards this game's chat to a Discord webhook you configure, tracks RPS win rates, and adds auto-login and a player-hide FPS toggle. Shows a local notice on join. Client-only.",
+	"authors": ["You"],
+	"license": "MIT",
+	"environment": "client",
+	"entrypoints": {
+		"client": ["com.example.chatbridge.ChatBridgeClient"]
+	},
+	"mixins": ["chatbridge.mixins.json"],
+	"depends": {
+		"fabricloader": ">=0.18.1",
+		"minecraft": "~1.21.11",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}

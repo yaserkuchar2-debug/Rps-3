@@ -1,0 +1,13 @@
+{
+	"required": true,
+	"minVersion": "0.8",
+	"package": "com.example.chatbridge.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"client": [
+		"PlayerHideMixin",
+		"FullbrightMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}
