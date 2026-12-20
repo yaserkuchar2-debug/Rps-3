@@ -1,0 +1,57 @@
+name: build
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 9.2.1
+
+      # When the files were uploaded flat (e.g. from a phone), put each one in its real folder.
+      - name: Arrange files
+        run: |
+          if [ ! -d src ]; then
+            mkdir -p src/main/java/com/example/chatbridge/mixin
+            mkdir -p src/main/java/com/example/rpsstats
+            mkdir -p src/main/resources/assets/chatbridge/lang
+
+            for f in AutoLogin ChatBridgeClient ChatBridgeCommand ChatBridgeConfig \
+                     ChatBridgeKeybind ChatBridgeSettingsScreen CommandFilter \
+                     DiscordSender PerformanceTweaks; do
+              mv "$f.java" src/main/java/com/example/chatbridge/
+            done
+
+            mv PlayerHideMixin.java src/main/java/com/example/chatbridge/mixin/
+            mv FullbrightMixin.java src/main/java/com/example/chatbridge/mixin/
+
+            for f in RpsParser RpsStats RpsTooltip; do
+              mv "$f.java" src/main/java/com/example/rpsstats/
+            done
+
+            mv fabric.mod.json src/main/resources/
+            mv chatbridge.mixins.json src/main/resources/
+            mv en_us.json src/main/resources/assets/chatbridge/lang/
+          fi
+
+      - name: Build the mod
+        run: gradle build --no-daemon
+
+      - name: Upload the jar
+        uses: actions/upload-artifact@v4
+        with:
+          name: chat-bridge-jar
+          path: |
+            build/libs/*.jar
+            !build/libs/*-sources.jar
